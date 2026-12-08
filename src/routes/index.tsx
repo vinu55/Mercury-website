@@ -9,7 +9,14 @@ import {
 } from "react";
 import { ArrowRight } from "lucide-react";
 
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "motion/react";
 
 import biomass from "@/assets/biomass.png";
 import boiler from "@/assets/boiler.png";
@@ -106,6 +113,7 @@ function Home() {
         {/* Full-screen responsive video optimized for instant loading */}
         <video
           ref={videoRef}
+          aria-label="Mercury Energy Solutions overview featuring a ship, an industrial plant, welding, combustion and solar panels"
           autoPlay
           muted
           loop
@@ -224,7 +232,7 @@ function Home() {
     <InteractiveSun scrollProgress={aboutScrollProgress} />
   </div>
 </section>
-</div>
+      <div className="relative z-10">
       {/* =========================================================
           MOVING ENGINEERING SERVICES TEXT
       ========================================================= */}
@@ -282,6 +290,8 @@ function Home() {
       ========================================================= */}
 
       <ServicesParallax />
+      </div>
+    </div>
     </main>
   );
 }
@@ -306,6 +316,14 @@ const serviceImages = [
   spareparts,
 ];
 
+const serviceImageAlts = [
+  "Marine boiler unit with a ship in the background",
+  "Cutaway view of a land-based industrial boiler",
+  "Workers stacking biomass bales",
+  "Ground-mounted solar panels",
+  "Industrial spare parts including valves and fittings",
+];
+
 
 
 
@@ -324,31 +342,17 @@ function ServiceScrollCard({
   service: (typeof SERVICES)[number];
   index: number;
 }) {
-  const cardRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ["start end", "end start"],
-  });
-
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 0.5, 1],
-    [0.97, 1, 0.97],
-  );
-
-  const opacity = useTransform(
-    scrollYProgress,
-    [0, 0.15, 0.85, 1],
-    [0.8, 1, 1, 0.8],
-  );
-
-  const image = serviceImages[index % serviceImages.length];
+  const reduceMotion = useReducedMotion();
+  const imageIndex = index % serviceImages.length;
+  const image = serviceImages[imageIndex];
 
   return (
     <motion.article
-      ref={cardRef}
-      style={{ scale, opacity }}
+      initial={{ opacity: 0.82, y: 18 }}
+      animate={reduceMotion ? { opacity: 1, y: 0 } : undefined}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: "some", margin: "0px 0px -24px 0px" }}
+      transition={{ duration: reduceMotion ? 0 : 0.45, ease: "easeOut" }}
       className="
         group relative mx-auto w-full min-w-0 max-w-5xl
         overflow-hidden rounded-2xl sm:rounded-3xl
@@ -377,7 +381,7 @@ function ServiceScrollCard({
         <div className="absolute inset-0 block h-full w-full">
   <img
     src={image}
-    alt={service.title}
+    alt={serviceImageAlts[imageIndex]}
     loading={index === 0 ? "eager" : "lazy"}
     fetchPriority={index === 0 ? "high" : "auto"}
     decoding="async"

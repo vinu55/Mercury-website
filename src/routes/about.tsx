@@ -110,7 +110,7 @@ function About() {
           loop
           playsInline
           preload="auto"
-          aria-hidden="true"
+          aria-label="Mercury Energy Solutions overview featuring a ship, an industrial plant, welding, combustion and solar panels"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
         />
 

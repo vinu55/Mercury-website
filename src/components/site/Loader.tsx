@@ -33,7 +33,7 @@ export function IntroLoader() {
         muted
         playsInline
         preload="auto"
-        aria-label="Mercury Energy Solutions loading"
+        aria-label="Mercury Energy Solutions animated logo"
         onError={() => setVisible(false)}
         className="h-40 w-40 object-contain sm:h-80 sm:w-80"
       />

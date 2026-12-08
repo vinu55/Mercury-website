@@ -74,6 +74,7 @@ function Page() {
         title="Commercial solar designed around your operating context."
         description="Industrial and commercial solar projects—from feasibility and proposal through installation, monitoring and support."
         image={renewables}
+        imageAlt="Technicians working beside rows of solar panels"
       />
 
       {/* SOLAR SERVICES */}

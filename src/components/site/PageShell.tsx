@@ -8,16 +8,18 @@ export function PageHero({
   title,
   description,
   image,
+  imageAlt,
 }: {
   eyebrow: string;
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
 }) {
   return (
     <section className="relative overflow-hidden bg-primary pt-20 text-primary-foreground">
       <div className="absolute inset-0 opacity-30">
-        {image && <img src={image} alt="" className="h-full w-full object-cover" />}
+        {image && <img src={image} alt={imageAlt ?? ""} className="h-full w-full object-cover" />}
       </div>
 
       <div className="absolute inset-0 bg-hero-overlay" />

@@ -95,6 +95,7 @@ function Page() {
         title="Industrial boiler capability from design to optimization."
         description="Engineering, conversion and lifecycle services developed around plant performance and practical operating needs."
         image={land}
+        imageAlt="Industrial boiler with a lit burner in a plant"
       />
 
       <section className="bg-white px-5 py-20 sm:px-8 lg:py-24">

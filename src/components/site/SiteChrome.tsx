@@ -88,6 +88,7 @@ export function Header() {
     <video
       ref={videoRef}
       src="/media/logo.webm"
+      aria-label="Mercury Energy Solutions animated logo"
       muted
       playsInline
       preload="auto"

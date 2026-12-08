@@ -149,6 +149,7 @@ function Page() {
         title="A practical pathway to renewable industrial fuel."
         description="Industrial biomass energy solutions, engineering feasibility assessments, fuel cost analysis, conversion and co-firing support, and reliable biomass supply to help reduce fossil fuel use and carbon emissions."
         image={renewables}
+        imageAlt="Workers beside stacked biomass bales and a furnace"
       />
 
       <section className="bg-white px-5 py-20 sm:px-8 lg:py-24">

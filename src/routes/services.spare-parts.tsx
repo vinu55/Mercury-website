@@ -277,6 +277,7 @@ function Page() {
         title="Critical components, clearly sourced."
         description="Explore spare parts and manufacturers across boiler, burner, pump, valve, instrumentation, electrical and engine systems."
         image={marine}
+        imageAlt="Technicians inspecting mechanical parts on a workshop bench"
       />
 
       {/* MANUFACTURER DIRECTORY */}

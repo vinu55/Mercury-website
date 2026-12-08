@@ -22,6 +22,17 @@ import { PageHero } from "@/components/site/PageShell";
 
 export const Route = createFileRoute("/services/marine-boiler")({
   component: MarineBoilerPage,
+  head: () => ({
+    meta: [
+      { title: "Marine Boiler Repair & Burner Services | Mercury Energy Solutions" },
+      {
+        name: "description",
+        content:
+          "Marine boiler repair, retubing and leak assessment, plus burner services for boiler automation, BMS, ignition and flame sensor troubleshooting.",
+      },
+    ],
+    links: [{ rel: "canonical", href: "https://mercuryenergysolutions.com/services/marine-boiler" }],
+  }),
 });
 
 const whyChooseUs = [
@@ -116,7 +127,7 @@ const MARINE_SERVICES = [
     number: "06",
     title: "Onboard Boiler Inspection, Operation, Troubleshooting and Maintenance",
     description:
-      "Onboard technical assistance, operating checks, fault investigation and preventive maintenance.",
+      "Onboard boiler troubleshooting, operating checks and preventive maintenance, including investigation of boiler leakage and other operating faults.",
     image: "/media/6.png",
   },
   {
@@ -130,7 +141,7 @@ const MARINE_SERVICES = [
     number: "08",
     title: "Burner Automation, BMS & Ignition System Services",
     description:
-      "Support for burner controls, burner management systems, ignition equipment and operating sequences.",
+      "Burner services cover boiler automation, burner management systems (BMS), ignition faults and flame sensor failure troubleshooting.",
     image: "/media/8.png",
   },
   {
@@ -163,9 +174,9 @@ const MARINE_SERVICES = [
   },
   {
     number: "13",
-    title: "Boiler Tube Assessment, Plugging & Renewal",
+    title: "Boiler Tube Assessment, Plugging & Retubing",
     description:
-      "Boiler tube condition assessment and appropriate plugging or renewal solutions based on inspection findings.",
+      "We assess leaking or damaged boiler tubes and recommend plugging or retubing based on the inspection findings.",
     image: "/media/13.png",
   },
 ];
@@ -189,8 +200,9 @@ function MarineBoilerPage() {
       <PageHero
         eyebrow="Marine solutions"
         title="Reliable marine boiler systems from design to optimization."
-        description="Reliable marine boiler services, maintenance and upgrades designed to support safe vessel operations and dependable performance."
+        description="Marine boiler repair, burner services, onboard troubleshooting and automation support for safe, dependable vessel operations."
         image={marine}
+        imageAlt="Technician beside marine boilers in a workshop"
       />
 
       {/* WHY CHOOSE US */}
@@ -339,8 +351,12 @@ function MarineBoilerPage() {
             <p className="text-xs font-bold uppercase tracking-[0.24em]">Start a conversation</p>
 
             <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
-              Need support with marine boiler or spare parts?
+              Need support with a marine boiler, burner or spare part?
             </h2>
+            <p className="mt-3 text-base">
+              For SAACKE boiler and burner, Kangrim boiler or Green’s boiler enquiries, share the
+              equipment model and symptoms so we can confirm service or spare parts availability.
+            </p>
           </motion.div>
 
           <motion.a
