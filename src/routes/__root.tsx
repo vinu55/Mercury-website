@@ -1,4 +1,3 @@
-
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -36,14 +35,6 @@ export const Route = createRootRouteWithContext<{
         name: "theme-color",
         content: "#092B59",
       },
-      {
-        httpEquiv: "Content-Security-Policy",
-        content:
-          "default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; " +
-          "img-src 'self' data: blob: https:; " +
-          "worker-src 'self' blob:; " +
-          "media-src 'self' data: blob: https:;",
-      },
     ],
 
     links: [
@@ -51,6 +42,16 @@ export const Route = createRootRouteWithContext<{
       {
         rel: "icon",
         type: "image/png",
+        sizes: "any",
+        href: "/favicon.png",
+      },
+      {
+        rel: "shortcut icon",
+        type: "image/png",
+        href: "/favicon.png",
+      },
+      {
+        rel: "apple-touch-icon",
         href: "/models/mercurylogo.png",
       },
       {
