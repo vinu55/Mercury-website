@@ -43,16 +43,16 @@ export const Route = createRootRouteWithContext<{
         rel: "icon",
         type: "image/png",
         sizes: "any",
-        href: "/favicon.png",
+        href: "/models/favicon.png",
       },
       {
         rel: "shortcut icon",
         type: "image/png",
-        href: "/favicon.png",
+        href: "/models/favicon.png",
       },
       {
         rel: "apple-touch-icon",
-        href: "/models/mercurylogo.png",
+        href: "/models/favicon.png",
       },
       {
         rel: "preconnect",

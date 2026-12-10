@@ -8,7 +8,7 @@ const areaServed = { "@type": "Country", name: "India" };
 const businessDetails = {
   name: COMPANY.name,
   url: SITE_URL,
-  logo: `${SITE_URL}/models/mercurylogo.png`,
+  logo: `${SITE_URL}/models/favicon.png`,
   telephone: COMPANY.phone,
   email: COMPANY.email,
   address: COMPANY.officeAddress,
