@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { useState } from "react";
@@ -110,34 +111,14 @@ const advantages = [
 ];
 
 export const Route = createFileRoute("/services/bioenergy")({
-  head: () => ({
-    meta: [
-      {
-        title: "Bioenergy solution | Mercury Energy Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Bioenergy conversion, firing system upgrades, briquettes, pellets and bagasse supply with fuel comparison.",
-      },
-      {
-        property: "og:title",
-        content: "Bioenergy solution",
-      },
-      {
-        property: "og:description",
-        content: "Practical fuel transition and quality bioenergy supply.",
-      },
-      {
-        property: "og:type",
-        content: "website",
-      },
-      {
-        name: "twitter:card",
-        content: "summary_large_image",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "/services/bioenergy",
+      "Industrial Bioenergy & Biomass Fuel Supply | Mercury Energy Solutions",
+      "Assess biomass fuel options, convert or co-fire industrial boilers, and source briquettes, pellets and bagasse for plant operations.",
+      "/media/b1.png",
+      { services: ["Industrial Bioenergy and Biomass Fuel Supply"] },
+    ),
   component: Page,
 });
 
@@ -145,6 +126,7 @@ function Page() {
   return (
     <main>
       <PageHero
+        headingPrefix="Industrial bioenergy and biomass fuel."
         eyebrow="Bioenergy solution"
         title="A practical pathway to renewable industrial fuel."
         description="Industrial biomass energy solutions, engineering feasibility assessments, fuel cost analysis, conversion and co-firing support, and reliable biomass supply to help reduce fossil fuel use and carbon emissions."
@@ -368,6 +350,7 @@ function BiomassServiceCardGrid({ items }: { items: BiomassService[] }) {
                   <img
                     src={service.image}
                     alt={service.title}
+                    loading="lazy"
                     className="h-full w-full rounded-lg object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>

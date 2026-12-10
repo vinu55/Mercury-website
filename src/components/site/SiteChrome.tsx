@@ -81,7 +81,7 @@ export function Header() {
   >
     <img
       src={logo}
-      alt="Mercury Energy Solutions"
+      alt={COMPANY.name}
       className="h-24 w-24 object-contain sm:h-40 sm:w-40"
     />
 
@@ -174,7 +174,7 @@ export function Header() {
           >
             <img
               src={logo}
-              alt="Mercury Energy Solutions"
+              alt={COMPANY.name}
               className="h-20 w-[250px] object-contain object-left sm:h-24 sm:w-[300px]"
             />
           </Link>
@@ -454,7 +454,7 @@ export function Header() {
 
             <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-xs text-white/45">
               <a
-                href={`tel:${COMPANY.phoneHref}`}
+                href={COMPANY.phoneHref}
                 className="inline-flex items-center gap-2 transition-colors hover:text-white"
               >
                 <Phone className="size-3.5" />
@@ -504,13 +504,14 @@ export function Footer() {
             >
               <img
                 src={logo}
-                alt="Mercury Energy Solutions"
+                alt={COMPANY.name}
+                loading="lazy"
                 className="block h-auto w-full max-w-[320px] object-contain object-left sm:max-w-[350px]"
               />
             </Link>
 
             <p className="mt-5 max-w-full text-sm font-semibold leading-6 text-[#294f8f] sm:text-base">
-              Mercury Energy Solutions Private Limited
+              {COMPANY.name}
             </p>
 
             <p className="mt-2 break-words text-sm leading-6 text-[#294f8f]/70">
@@ -520,9 +521,9 @@ export function Footer() {
 
           {/* Quick Links */}
           <div className="min-w-0">
-            <h3 className="font-heading text-sm font-bold uppercase tracking-[0.15em] text-[#f58220]">
+            <h2 className="font-heading text-sm font-bold uppercase tracking-[0.15em] text-[#f58220]">
               Quick Links
-            </h3>
+            </h2>
 
             <nav aria-label="Quick links" className="mt-5 grid gap-4">
               {quickLinks.map(({ label, to, Icon }) => (
@@ -540,12 +541,12 @@ export function Footer() {
 
           {/* Solutions */}
           <div className="min-w-0">
-            <h3 className="font-heading text-sm font-bold uppercase tracking-[0.15em] text-[#f58220]">
+            <h2 className="font-heading text-sm font-bold uppercase tracking-[0.15em] text-[#f58220]">
               Solutions
-            </h3>
+            </h2>
 
             <nav aria-label="Solutions" className="mt-5 grid gap-4">
-              {SERVICES.map((service) => {
+              {[...SERVICES, { title: "All Services", href: "/services" }].map((service) => {
                 const Icon = getServiceIcon(service.title);
 
                 return (
@@ -564,9 +565,9 @@ export function Footer() {
 
           {/* Contact */}
           <div className="min-w-0 sm:col-span-2 lg:col-span-1">
-            <h3 className="font-heading text-sm font-bold uppercase tracking-[0.15em] text-[#f58220]">
+            <h2 className="font-heading text-sm font-bold uppercase tracking-[0.15em] text-[#f58220]">
               Contact
-            </h3>
+            </h2>
 
             <div className="mt-5 grid gap-5 text-sm font-medium leading-6 text-[#294f8f]/85 sm:text-base">
               <a
@@ -605,9 +606,9 @@ export function Footer() {
 
           {/* Social Media — top-right */}
           <div className="min-w-0 sm:col-span-2 lg:col-span-1 lg:col-start-5 lg:row-start-1">
-            <h3 className="whitespace-nowrap text-left font-heading text-sm font-bold uppercase tracking-[0.12em] text-[#f58220]">
+            <h2 className="whitespace-nowrap text-left font-heading text-sm font-bold uppercase tracking-[0.12em] text-[#f58220]">
               Social Media
-            </h3>
+            </h2>
 
             <div className="mt-5 flex justify-start">
               <a
@@ -617,7 +618,12 @@ export function Footer() {
                 aria-label="Mercury Energy Solutions on LinkedIn"
                 className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 hover:-translate-y-1 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f58220] focus-visible:ring-offset-2"
               >
-                <img src={linkedinIcon} alt="LinkedIn" className="size-12 object-contain" />
+                <img
+                  src={linkedinIcon}
+                  alt="Mercury Energy Solutions on LinkedIn"
+                  loading="lazy"
+                  className="size-12 object-contain"
+                />
               </a>
             </div>
           </div>
@@ -641,7 +647,11 @@ export function WhatsAppButton() {
       aria-label="Chat with Mercury on WhatsApp"
       className="fixed bottom-5 right-5 z-40 flex size-13 items-center justify-center transition-transform duration-300 hover:scale-150"
     >
-      <img src={whatsappIcon} alt="WhatsApp" className="size-13 object-contain" />
+      <img
+        src={whatsappIcon}
+        alt="Message Mercury Energy Solutions on WhatsApp"
+        className="size-13 object-contain"
+      />
     </a>
   );
 }

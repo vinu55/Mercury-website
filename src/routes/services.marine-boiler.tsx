@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
@@ -22,17 +23,14 @@ import { PageHero } from "@/components/site/PageShell";
 
 export const Route = createFileRoute("/services/marine-boiler")({
   component: MarineBoilerPage,
-  head: () => ({
-    meta: [
-      { title: "Marine Boiler Repair & Burner Services | Mercury Energy Solutions" },
-      {
-        name: "description",
-        content:
-          "Marine boiler repair, retubing and leak assessment, plus burner services for boiler automation, BMS, ignition and flame sensor troubleshooting.",
-      },
-    ],
-    links: [{ rel: "canonical", href: "https://mercuryenergysolutions.com/services/marine-boiler" }],
-  }),
+  head: () =>
+    pageHead(
+      "/services/marine-boiler",
+      "Marine Boiler Troubleshooting, Repair & E&I Automation | Mercury Energy Solutions",
+      "Onboard marine boiler troubleshooting, retubing, burner repairs, electrical and instrumentation services, and burner management system upgrades.",
+      "/media/7.png",
+      { services: ["Marine Boiler Troubleshooting and Repair", "Electrical & Instrumentation (E&I) Automation"] },
+    ),
 });
 
 const whyChooseUs = [
@@ -540,6 +538,7 @@ export function MarineServiceCardGrid({ items }: { items: typeof MARINE_SERVICES
                     <img
                       src={service.image}
                       alt={service.title}
+                      loading="lazy"
                       className="h-full w-full rounded-lg object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                   </div>

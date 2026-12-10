@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import {
@@ -42,35 +43,14 @@ const MARQUEE_SERVICES = [
 const SunScene = lazy(() => import("@/components/three/SunScene"));
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      {
-        title:
-          "Mercury Energy Solutions | Complete Solutions for Marine, Land-Based Boilers & Thermal Equipment.",
-      },
-      {
-        name: "description",
-        content:
-          "Engineering-led marine boiler, industrial boiler, bioenergy, solar energy and spare parts solutions.",
-      },
-      {
-        property: "og:title",
-        content: "Mercury Energy Solutions",
-      },
-      {
-        property: "og:description",
-        content: "Complete Solutions for Marine, Land-Based Boilers & Thermal Equipment.",
-      },
-      {
-        property: "og:type",
-        content: "website",
-      },
-      {
-        name: "twitter:card",
-        content: "summary_large_image",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "/",
+      "Marine & Land Boilers, Thermal Engineering, Bioenergy & Solar Solutions in India | Mercury Energy Solutions",
+      "Mercury Energy Solutions provides marine and industrial boiler engineering, retrofit support, biomass fuel, commercial solar systems and spare parts from Pune, India.",
+      "/media/01.jpg",
+      { business: true },
+    ),
 
   component: Home,
 });
@@ -349,7 +329,7 @@ function ServiceScrollCard({
   return (
     <motion.article
       initial={{ opacity: 0.82, y: 18 }}
-      animate={reduceMotion ? { opacity: 1, y: 0 } : undefined}
+      {...(reduceMotion ? { animate: { opacity: 1, y: 0 } } : {})}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some", margin: "0px 0px -24px 0px" }}
       transition={{ duration: reduceMotion ? 0 : 0.45, ease: "easeOut" }}
@@ -382,8 +362,7 @@ function ServiceScrollCard({
   <img
     src={image}
     alt={serviceImageAlts[imageIndex]}
-    loading={index === 0 ? "eager" : "lazy"}
-    fetchPriority={index === 0 ? "high" : "auto"}
+    loading="lazy"
     decoding="async"
     className="
       absolute inset-0 block h-full w-full
@@ -469,9 +448,9 @@ function ServicesParallax() {
       <div className="mx-auto max-w-7xl">
         {/* Section heading */}
         <div className="mb-8 sm:mb-12">
-          <p className="eyebrow text-accent !text-base font-semibold uppercase tracking-[0.2em] sm:!text-base lg:!text-lg sm:tracking-[0.25em]">
+          <h2 className="eyebrow text-accent !text-base font-semibold uppercase tracking-[0.2em] sm:!text-base lg:!text-lg sm:tracking-[0.25em]">
             Our Solutions
-          </p>
+          </h2>
         </div>
 
         {/* Service cards */}

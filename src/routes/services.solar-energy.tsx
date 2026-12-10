@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import renewables from "@/assets/solar banner.jpeg";
@@ -35,34 +36,14 @@ const solarServices: SolarService[] = solutions.map((title, index) => ({
 }));
 
 export const Route = createFileRoute("/services/solar-energy")({
-  head: () => ({
-    meta: [
-      {
-        title: "Solar Energy Solutions | Mercury Energy Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Industrial and commercial solar parks, rooftops, water heating, generators, solar trees and O&M.",
-      },
-      {
-        property: "og:title",
-        content: "Solar Energy Solutions",
-      },
-      {
-        property: "og:description",
-        content: "Industrial and commercial solar delivery from feasibility to support.",
-      },
-      {
-        property: "og:type",
-        content: "website",
-      },
-      {
-        name: "twitter:card",
-        content: "summary_large_image",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "/services/solar-energy",
+      "Commercial & Industrial Solar Systems | Mercury Energy Solutions",
+      "Commercial and industrial solar systems, including rooftop PV, solar parks and water heating, with feasibility, installation and maintenance support.",
+      "/media/s02.jpeg",
+      { services: ["Commercial and Industrial Solar Systems"] },
+    ),
   component: Page,
 });
 
@@ -121,6 +102,7 @@ function SolarServiceCardGrid({ items }: { items: SolarService[] }) {
                   <img
                     src={service.image}
                     alt={service.title}
+                    loading="lazy"
                     className="h-full w-full rounded-lg object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>

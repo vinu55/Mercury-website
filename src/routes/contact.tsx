@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   Mail,
@@ -21,38 +22,25 @@ export const Route = createFileRoute("/contact")({
       ? { service: search["service"] }
       : {},
 
-  head: () => ({
-    meta: [
-      { title: "Contact | Mercury Energy Solutions" },
-      {
-        name: "description",
-        content:
-          "Contact Mercury Energy Solutions for marine boiler, land boiler, biomass, solar and spare parts enquiries.",
-      },
-      {
-        property: "og:title",
-        content: "Contact Mercury Energy Solutions",
-      },
-      {
-        property: "og:description",
-        content:
-          "Discuss your boiler, biomass, solar or spare parts requirement.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "/contact",
+      "Contact Mercury Energy Solutions | Boiler & Thermal Engineering Support Pune, India",
+      "Contact Mercury Energy Solutions in Pune for marine and land boiler troubleshooting, retrofits, solar, biomass fuel or industrial spare parts enquiries.",
+      "/media/01.jpg",
+      { business: true },
+    ),
 
   component: Contact,
 });
 
 const contactItems = [
   {
-  label: "India",
-  value: "+91 74836 51445",
-  href: "tel:+917483651445",
-  icon: Phone,
-  detail: "Contact our India team",
+    label: "India",
+    value: COMPANY.phone,
+    href: COMPANY.phoneHref,
+    icon: Phone,
+    detail: "Contact our India team",
   },
   {
     label: "Europe",
@@ -99,6 +87,7 @@ function Contact() {
             </p>
 
             <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl lg:text-7xl">
+              <span className="sr-only">Contact Mercury Energy Solutions for boiler and thermal engineering support in Pune. </span>
               Let’s build together
               <span className="text-[#F58220]">.</span>
             </h1>

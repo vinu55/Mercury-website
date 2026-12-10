@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowDownRight,
@@ -16,23 +17,13 @@ import { COMPANY } from "@/lib/site-data";
 import { useState, useEffect, Suspense } from "react";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Us | Mercury Energy Solutions" },
-      {
-        name: "description",
-        content:
-          "Discover Mercury Energy Solutions, our vision, mission, values and international presence across energy engineering.",
-      },
-      { property: "og:title", content: "About Mercury Energy Solutions" },
-      {
-        property: "og:description",
-        content:
-          "Engineering expertise. Reliable energy systems. Long-term partnerships.",
-      },
-      { property: "og:type", content: "website" },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "/about",
+      "About Mercury Energy Solutions | Industrial Boiler & Thermal Engineering Experts in Pune",
+      "Meet Mercury Energy Solutions Private Limited, a Pune-based engineering company supporting marine and industrial boilers, thermal equipment and renewable energy projects.",
+      "/media/01.jpg",
+    ),
   component: About,
 });
 
@@ -129,6 +120,7 @@ function About() {
           </p>
 
           <h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            <span className="sr-only">Mercury Energy Solutions, industrial boiler and thermal engineering company. </span>
             Built on Trust,
             <br />
             <span className="text-white">
@@ -538,25 +530,24 @@ function About() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-gradient-to-br from-[#eef3f8] via-[#f8fafc] to-[#e9eff6] px-5 py-16 sm:px-10 sm:py-20 lg:px-16">
+      <section className="bg-gradient-to-br from-[#eef3f8] via-[#f8fafc] to-[#e9eff6] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-7 rounded-2xl border border-white/40 bg-white/30 p-7 shadow-xl shadow-[#061A34]/5 backdrop-blur-xl sm:p-10 lg:flex-row lg:items-center lg:p-12"
+          className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-5 rounded-2xl bg-[#F58220] p-5 shadow-lg shadow-[#061A34]/10 sm:gap-7 sm:p-10 lg:flex-row lg:items-center lg:p-12 motion-reduce:opacity-100! motion-reduce:transform-none!"
         >
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#F58220]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#061A34]">
               Start a conversation
             </p>
 
             <h2 className="mt-3 text-2xl font-semibold tracking-tight text-[#061A34] sm:text-3xl">
-              Let’s discuss your next project
-              <span className="text-[#F58220]">.</span>
+              Let’s discuss your next project.
             </h2>
 
-            <p className="mt-3 max-w-xl text-sm leading-7 text-slate-600">
+            <p className="mt-3 max-w-xl text-sm leading-7 text-[#061A34]">
               Connect with our team to discuss your engineering and energy
               requirements.
             </p>
@@ -564,12 +555,12 @@ function About() {
 
           <Link
             to="/contact"
-            className="group inline-flex min-h-12 shrink-0 items-center gap-3 rounded-full bg-[#061A34] px-6 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#F58220] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F58220] focus-visible:ring-offset-2"
+            className="group inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-3 rounded-full bg-[#061A34] px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#092B59] focus-visible:bg-[#092B59] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#061A34] sm:w-auto"
           >
             Contact us
             <ArrowRight
-              size={17}
-              className="transition-transform duration-300 group-hover:translate-x-1"
+              aria-hidden="true"
+              className="size-4 shrink-0 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1"
             />
           </Link>
         </motion.div>

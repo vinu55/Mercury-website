@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { ArrowDownRight } from "lucide-react";
@@ -5,20 +6,14 @@ import { ArrowDownRight } from "lucide-react";
 const MotionLink = motion.create(Link);
 
 export const Route = createFileRoute("/case-study")({
-  head: () => ({
-    meta: [
-      { title: "Case Studies | Mercury Energy Solutions" },
-      {
-        name: "description",
-        content:
-          "Discover how Mercury Energy Solutions addresses industrial and marine thermal engineering requirements — featured case studies coming soon.",
-      },
-      {
-        name: "robots",
-        content: "noindex, nofollow",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "/case-study",
+      "Boiler & Thermal Engineering Case Studies | Mercury Energy Solutions",
+      "See where Mercury Energy Solutions will publish project case studies in industrial and marine thermal engineering.",
+      "/media/l1.png",
+      { robots: "noindex, nofollow" },
+    ),
   component: CaseStudyPage,
 });
 
@@ -30,6 +25,8 @@ function CaseStudyPage() {
         <img
           src="/media/l1.png"
           alt="Mercury Energy Solutions case studies"
+          loading="eager"
+          fetchPriority="high"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
         />
 
@@ -48,6 +45,7 @@ function CaseStudyPage() {
           </p>
 
           <h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            <span className="sr-only">Thermal engineering case studies. </span>
             Engineering solutions
             <br />
             <span className="text-white">

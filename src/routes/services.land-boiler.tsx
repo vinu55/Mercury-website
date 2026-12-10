@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import land from "@/assets/land-boiler.jpg";
@@ -56,34 +57,14 @@ const LAND_SERVICE_ITEMS: LandService[] = LAND_SERVICES.map((title, index) => ({
 }));
 
 export const Route = createFileRoute("/services/land-boiler")({
-  head: () => ({
-    meta: [
-      {
-        title: "Land Boiler Solutions | Mercury Energy Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Design, engineering, fuel conversion, retrofits, AMC, upgrades and performance improvement for industrial boilers.",
-      },
-      {
-        property: "og:title",
-        content: "Land Boiler Solutions",
-      },
-      {
-        property: "og:description",
-        content: "Industrial boiler engineering, upgrades and performance support.",
-      },
-      {
-        property: "og:type",
-        content: "website",
-      },
-      {
-        name: "twitter:card",
-        content: "summary_large_image",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "/services/land-boiler",
+      "Land Steam Boilers, Retrofits & Maintenance | Mercury Energy Solutions",
+      "Engineering and lifecycle support for land steam boilers, including fuel conversion, firing system upgrades, retrofits and annual maintenance contracts.",
+      "/media/01.jpg",
+      { services: ["Land Steam Boiler Engineering and Maintenance"] },
+    ),
   component: Page,
 });
 
@@ -91,6 +72,7 @@ function Page() {
   return (
     <main>
       <PageHero
+        headingPrefix="Land steam boiler engineering."
         eyebrow="Land boiler solutions"
         title="Industrial boiler capability from design to optimization."
         description="Engineering, conversion and lifecycle services developed around plant performance and practical operating needs."
@@ -139,6 +121,7 @@ function LandServiceCardGrid({ items }: { items: LandService[] }) {
                   <img
                     src={service.image}
                     alt={service.title}
+                    loading="lazy"
                     className="h-full w-full rounded-lg object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>

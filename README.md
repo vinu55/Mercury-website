@@ -27,3 +27,17 @@ npm run dev
 - TypeScript
 - React
 - Tailwind CSS
+
+## Canonical URLs
+
+On the production Nginx host, install [the redirect snippet](deploy/nginx/canonical-redirects.conf)
+and include it in the public port 80 and TLS-terminating port 443 server blocks that
+serve both Mercury domains. Place the include before any existing server-level
+redirects and keep the current TLS, static file, and Nitro proxy configuration.
+Run `nginx -t` before reloading Nginx. Both domains need valid TLS coverage for
+HTTPS requests to the apex domain to reach the redirect.
+
+Netlify deployments use the equivalent rules in `netlify.toml`.
+
+Update the corresponding `lastmod` in `public/sitemap.xml` when a page changes
+substantially. Add new indexable pages using their canonical HTTPS URL.

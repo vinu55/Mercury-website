@@ -4,17 +4,29 @@ import { Anchor, Factory, Flame, PackageSearch, Sun } from "lucide-react";
 /* Company Information                                                        */
 /* -------------------------------------------------------------------------- */
 
+const officeAddress = {
+  "@type": "PostalAddress",
+  streetAddress: "Office No. 529, 5th Floor, A-Wing, Gera's Imperium Gateway",
+  addressLocality: "Pune",
+  addressRegion: "Maharashtra",
+  postalCode: "411034",
+  addressCountry: "IN",
+} as const;
+
+const phoneDigits = "917483651445";
+
 export const COMPANY = {
   name: "Mercury Energy Solutions Private Limited",
   shortName: "Mercury Energy Solutions",
 
   email: "enquiries@mercuryenergysolutions.com",
   phone: "+91 74836 51445",
-  phoneHref: "tel:+916366414655",
-  whatsapp: "https://wa.me/917483651445",
+  phoneHref: `tel:+${phoneDigits}`,
+  whatsapp: `https://wa.me/${phoneDigits}`,
   linkedin: "https://www.linkedin.com/company/mercury-energy-solutions/home/",
 
-  office: "Office No. 529, 5th Floor, A-Wing, Gera's Imperium Gateway, Pune, Maharashtra - 411034, India.",
+  office: `${officeAddress.streetAddress}, ${officeAddress.addressLocality}, ${officeAddress.addressRegion} - ${officeAddress.postalCode}, India.`,
+  officeAddress,
 
   registered: "1st Floor, Ghanshyam Complex, Gulbarga, Karnataka - 585103, India",
 

@@ -9,17 +9,25 @@ export function PageHero({
   description,
   image,
   imageAlt,
+  headingPrefix,
 }: {
   eyebrow: string;
   title: string;
   description: string;
-  image?: string;
-  imageAlt?: string;
-}) {
+  headingPrefix?: string;
+} & ({ image: string; imageAlt: string } | { image?: never; imageAlt?: never })) {
   return (
     <section className="relative overflow-hidden bg-primary pt-20 text-primary-foreground">
       <div className="absolute inset-0 opacity-30">
-        {image && <img src={image} alt={imageAlt ?? ""} className="h-full w-full object-cover" />}
+        {image && (
+          <img
+            src={image}
+            alt={imageAlt}
+            loading="eager"
+            fetchPriority="high"
+            className="h-full w-full object-cover"
+          />
+        )}
       </div>
 
       <div className="absolute inset-0 bg-hero-overlay" />
@@ -33,6 +41,7 @@ export function PageHero({
           <p className="eyebrow text-accent">{eyebrow}</p>
 
           <h1 className="mt-5 text-4xl font-semibold leading-tight sm:text-6xl lg:text-7xl">
+            {headingPrefix && <span className="sr-only">{headingPrefix} </span>}
             {title.endsWith(".") ? title.slice(0, -1) : title}
             <span className="text-[#f58220]">.</span>
           </h1>

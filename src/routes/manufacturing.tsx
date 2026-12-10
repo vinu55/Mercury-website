@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { ArrowDownRight } from "lucide-react";
@@ -5,20 +6,13 @@ import { ArrowDownRight } from "lucide-react";
 const MotionLink = motion.create(Link);
 
 export const Route = createFileRoute("/manufacturing")({
-  head: () => ({
-    meta: [
-      { title: "Manufacturing | Mercury Energy Solutions" },
-      {
-        name: "description",
-        content:
-          "Mercury Energy Solutions manufacturing capabilities — launching soon.",
-      },
-      {
-        name: "robots",
-        content: "index, follow",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "/manufacturing",
+      "Industrial Equipment Manufacturing | Mercury Energy Solutions",
+      "Follow the development of Mercury Energy Solutions’ manufacturing capabilities for industrial and thermal engineering projects.",
+      "/media/manufactoring.jpg",
+    ),
   component: ManufacturingPage,
 });
 
@@ -34,6 +28,8 @@ function ManufacturingPage() {
         <img
           src={manufacturingImages.heading}
           alt="Mercury Energy Solutions manufacturing"
+          loading="eager"
+          fetchPriority="high"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
         />
 
@@ -52,6 +48,7 @@ function ManufacturingPage() {
           </p>
 
           <h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            <span className="sr-only">Industrial equipment manufacturing. </span>
             Building
             <br />
             <span className="text-white">

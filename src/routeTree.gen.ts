@@ -16,6 +16,7 @@ import { Route as CaseStudyRouteImport } from './routes/case-study'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ManufacturingRouteImport } from './routes/manufacturing'
 import { Route as UpdatesRouteImport } from './routes/updates'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesBioenergyRouteImport } from './routes/services.bioenergy'
 import { Route as ServicesLandBoilerRouteImport } from './routes/services.land-boiler'
 import { Route as ServicesMarineBoilerRouteImport } from './routes/services.marine-boiler'
@@ -57,6 +58,11 @@ const UpdatesRoute = UpdatesRouteImport.update({
   path: '/updates',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesBioenergyRoute = ServicesBioenergyRouteImport.update({
   id: '/services/bioenergy',
   path: '/services/bioenergy',
@@ -96,6 +102,7 @@ export interface FileRoutesByFullPath {
   '/services/marine-boiler': typeof ServicesMarineBoilerRoute
   '/services/solar-energy': typeof ServicesSolarEnergyRoute
   '/services/spare-parts': typeof ServicesSparePartsRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -110,6 +117,7 @@ export interface FileRoutesByTo {
   '/services/marine-boiler': typeof ServicesMarineBoilerRoute
   '/services/solar-energy': typeof ServicesSolarEnergyRoute
   '/services/spare-parts': typeof ServicesSparePartsRoute
+  '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -125,6 +133,7 @@ export interface FileRoutesById {
   '/services/marine-boiler': typeof ServicesMarineBoilerRoute
   '/services/solar-energy': typeof ServicesSolarEnergyRoute
   '/services/spare-parts': typeof ServicesSparePartsRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -141,6 +150,7 @@ export interface FileRouteTypes {
     | '/services/marine-boiler'
     | '/services/solar-energy'
     | '/services/spare-parts'
+    | '/services/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -155,6 +165,7 @@ export interface FileRouteTypes {
     | '/services/marine-boiler'
     | '/services/solar-energy'
     | '/services/spare-parts'
+    | '/services'
   id:
     | '__root__'
     | '/'
@@ -169,6 +180,7 @@ export interface FileRouteTypes {
     | '/services/marine-boiler'
     | '/services/solar-energy'
     | '/services/spare-parts'
+    | '/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -184,6 +196,7 @@ export interface RootRouteChildren {
   ServicesMarineBoilerRoute: typeof ServicesMarineBoilerRoute
   ServicesSolarEnergyRoute: typeof ServicesSolarEnergyRoute
   ServicesSparePartsRoute: typeof ServicesSparePartsRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -237,6 +250,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof UpdatesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/bioenergy': {
       id: '/services/bioenergy'
       path: '/services/bioenergy'
@@ -288,6 +308,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesMarineBoilerRoute: ServicesMarineBoilerRoute,
   ServicesSolarEnergyRoute: ServicesSolarEnergyRoute,
   ServicesSparePartsRoute: ServicesSparePartsRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "motion/react";
@@ -11,16 +12,13 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/careers")({
-  head: () => ({
-    meta: [
-      { title: "Careers | Mercury Energy Solutions" },
-      {
-        name: "description",
-        content:
-          "Explore engineering career paths at Mercury Energy Solutions and discover the roles that contribute to our thermal equipment and energy projects.",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "/careers",
+      "Energy Engineering Careers | Mercury Energy Solutions",
+      "Explore design, project and service engineering roles in industrial boilers, thermal equipment and energy projects at Mercury Energy Solutions.",
+      "/media/career.png",
+    ),
   component: CareersPage,
 });
 
@@ -76,6 +74,7 @@ function CareersPage() {
           </p>
 
           <h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            <span className="sr-only">Energy engineering careers. </span>
             Build the future
             <br />
             <span className="text-white">

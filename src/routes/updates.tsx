@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { ArrowDownRight } from "lucide-react";
@@ -5,20 +6,14 @@ import { ArrowDownRight } from "lucide-react";
 const MotionLink = motion.create(Link);
 
 export const Route = createFileRoute("/updates")({
-  head: () => ({
-    meta: [
-      { title: "Updates | Mercury Energy Solutions" },
-      {
-        name: "description",
-        content:
-          "Explore company announcements, industry developments, events and the latest news from Mercury Energy Solutions — coming soon.",
-      },
-      {
-        name: "robots",
-        content: "noindex, nofollow",
-      },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "/updates",
+      "Company & Energy Industry Updates | Mercury Energy Solutions",
+      "Find company announcements, engineering industry news and event updates from Mercury Energy Solutions.",
+      "/media/updates.jpg",
+      { robots: "noindex, nofollow" },
+    ),
   component: UpdatesPage,
 });
 
@@ -30,6 +25,8 @@ function UpdatesPage() {
         <img
           src="/media/updates.jpg"
           alt="Mercury Energy Solutions company updates"
+          loading="eager"
+          fetchPriority="high"
           className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
         />
 
@@ -48,6 +45,7 @@ function UpdatesPage() {
           </p>
 
           <h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
+            <span className="sr-only">Company updates. </span>
             What’s happening
             <br />
             <span className="text-white">

@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef } from "react";
 import {
@@ -22,29 +23,14 @@ import { EnquiryBand, PageHero } from "@/components/site/PageShell";
 import { Input } from "@/components/ui/input";
 
 export const Route = createFileRoute("/services/spare-parts")({
-  ssr: false,
-  head: () => ({
-    meta: [
-      {
-        title: "Boiler & Industrial Spare Parts | Mercury Energy Solutions",
-      },
-      {
-        name: "description",
-        content:
-          "Explore spare parts and manufacturers for boilers, burners, pumps, valves, tank management, smoke density, electrical equipment and engines.",
-      },
-      {
-        property: "og:title",
-        content: "Industrial Spare Parts | Mercury Energy Solutions",
-      },
-      {
-        property: "og:description",
-        content: "Specialist sourcing across boiler, burner, pump, valve and control components.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "/services/spare-parts",
+      "Boiler Spare Parts Supplier | Mercury Energy Solutions",
+      "Source industrial and marine boiler spare parts, burners, pumps, valves, sensors and controls with Mercury Energy Solutions.",
+      "/media/s2.jpg",
+      { services: ["Boiler and Industrial Spare Parts Supply"] },
+    ),
   component: Page,
 });
 
@@ -273,6 +259,7 @@ function Page() {
   return (
     <main>
       <PageHero
+        headingPrefix="Boiler spare parts supply."
         eyebrow="Industrial spare parts"
         title="Critical components, clearly sourced."
         description="Explore spare parts and manufacturers across boiler, burner, pump, valve, instrumentation, electrical and engine systems."
@@ -553,6 +540,7 @@ function SparePartsCardGrid({ items }: { items: typeof products }) {
                   <img
                     src={product.image}
                     alt={product.name}
+                    loading="lazy"
                     className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
                     onError={(event) => {
                       event.currentTarget.style.visibility = "hidden";

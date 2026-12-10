@@ -1,3 +1,99 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+[[redirects]]
+  from = "/index.html"
+  to = "https://www.mercuryenergysolutions.com/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about.html"
+  to = "https://www.mercuryenergysolutions.com/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services.html"
+  to = "https://www.mercuryenergysolutions.com/services"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/marine-boiler.html"
+  to = "https://www.mercuryenergysolutions.com/services/marine-boiler"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/land-boiler.html"
+  to = "https://www.mercuryenergysolutions.com/services/land-boiler"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/bioenergy.html"
+  to = "https://www.mercuryenergysolutions.com/services/bioenergy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/solar-energy.html"
+  to = "https://www.mercuryenergysolutions.com/services/solar-energy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services/spare-parts.html"
+  to = "https://www.mercuryenergysolutions.com/services/spare-parts"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact.html"
+  to = "https://www.mercuryenergysolutions.com/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/manufacturing.html"
+  to = "https://www.mercuryenergysolutions.com/manufacturing"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/careers.html"
+  to = "https://www.mercuryenergysolutions.com/careers"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/case-study.html"
+  to = "https://www.mercuryenergysolutions.com/case-study"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/updates.html"
+  to = "https://www.mercuryenergysolutions.com/updates"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://mercuryenergysolutions.com/*"
+  to = "https://www.mercuryenergysolutions.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://mercuryenergysolutions.com/*"
+  to = "https://www.mercuryenergysolutions.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.mercuryenergysolutions.com/*"
+  to = "https://www.mercuryenergysolutions.com/:splat"
+  status = 301
+  force = true
