@@ -39,7 +39,7 @@ export const Route = createFileRoute("/services/solar-energy")({
   head: () =>
     pageHead(
       "/services/solar-energy",
-      "Commercial & Industrial Solar Systems | Mercury Energy Solutions",
+      "Solar Energy Solutions | Mercury Energy Solutions",
       "Commercial and industrial solar systems, including rooftop PV, solar parks and water heating, with feasibility, installation and maintenance support.",
       "/media/s02.jpeg",
       { services: ["Commercial and Industrial Solar Systems"] },
@@ -52,7 +52,7 @@ function Page() {
     <main>
       <PageHero
         eyebrow="Solar energy solutions"
-        title="Commercial solar designed around your operating context."
+        title="Solar Energy Solutions"
         description="Industrial and commercial solar projects—from feasibility and proposal through installation, monitoring and support."
         image={renewables}
         imageAlt="Technicians working beside rows of solar panels"

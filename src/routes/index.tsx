@@ -46,7 +46,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "/",
-      "Marine & Land Boilers, Thermal Engineering, Bioenergy & Solar Solutions in India | Mercury Energy Solutions",
+      "Mercury Energy Solutions | Marine, Land Boilers & Clean Energy",
       "Mercury Energy Solutions provides marine and industrial boiler engineering, retrofit support, biomass fuel, commercial solar systems and spare parts from Pune, India.",
       "/media/01.jpg",
       { business: true },
@@ -131,13 +131,9 @@ function Home() {
               Mercury Energy Solutions
             </motion.p>
 
-            <h1
-  aria-label="Complete Solutions for Marine, Land-Based Boilers and Thermal Equipment."
-  className="mt-3 max-w-3xl text-3xl font-semibold leading-[1.08] tracking-tight text-white sm:text-4xl md:text-4xl lg:text-5xl xl:text-5xl"
->
-  Complete Solutions for Marine, Land-Based Boilers & Thermal Equipment
-  <span className="text-[#f58220]">.</span>
-</h1>
+            <h1 className="mt-3 max-w-3xl text-3xl font-semibold leading-[1.08] tracking-tight text-white sm:text-4xl md:text-4xl lg:text-5xl xl:text-5xl">
+              Complete Solutions for Marine, Land-Based Boilers &amp; Thermal Equipment
+            </h1>
             <motion.button
               type="button"
               initial="rest"

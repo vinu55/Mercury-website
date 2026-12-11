@@ -114,7 +114,7 @@ export const Route = createFileRoute("/services/bioenergy")({
   head: () =>
     pageHead(
       "/services/bioenergy",
-      "Industrial Bioenergy & Biomass Fuel Supply | Mercury Energy Solutions",
+      "Bioenergy Solutions | Mercury Energy Solutions",
       "Assess biomass fuel options, convert or co-fire industrial boilers, and source briquettes, pellets and bagasse for plant operations.",
       "/media/b1.png",
       { services: ["Industrial Bioenergy and Biomass Fuel Supply"] },
@@ -126,9 +126,8 @@ function Page() {
   return (
     <main>
       <PageHero
-        headingPrefix="Industrial bioenergy and biomass fuel."
         eyebrow="Bioenergy solution"
-        title="A practical pathway to renewable industrial fuel."
+        title="Bioenergy Solutions"
         description="Industrial biomass energy solutions, engineering feasibility assessments, fuel cost analysis, conversion and co-firing support, and reliable biomass supply to help reduce fossil fuel use and carbon emissions."
         image={renewables}
         imageAlt="Workers beside stacked biomass bales and a furnace"

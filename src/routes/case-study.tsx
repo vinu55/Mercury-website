@@ -9,10 +9,10 @@ export const Route = createFileRoute("/case-study")({
   head: () =>
     pageHead(
       "/case-study",
-      "Boiler & Thermal Engineering Case Studies | Mercury Energy Solutions",
+      "Case Studies | Mercury Energy Solutions",
       "See where Mercury Energy Solutions will publish project case studies in industrial and marine thermal engineering.",
       "/media/l1.png",
-      { robots: "noindex, nofollow" },
+      { robots: "noindex, follow" },
     ),
   component: CaseStudyPage,
 });
@@ -45,12 +45,7 @@ function CaseStudyPage() {
           </p>
 
           <h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            <span className="sr-only">Thermal engineering case studies. </span>
-            Engineering solutions
-            <br />
-            <span className="text-white">
-              in action<span className="text-[#F58220]">.</span>
-            </span>
+            Case Studies
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">

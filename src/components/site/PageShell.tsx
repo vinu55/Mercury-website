@@ -9,12 +9,10 @@ export function PageHero({
   description,
   image,
   imageAlt,
-  headingPrefix,
 }: {
   eyebrow: string;
   title: string;
   description: string;
-  headingPrefix?: string;
 } & ({ image: string; imageAlt: string } | { image?: never; imageAlt?: never })) {
   return (
     <section className="relative overflow-hidden bg-primary pt-20 text-primary-foreground">
@@ -41,9 +39,7 @@ export function PageHero({
           <p className="eyebrow text-accent">{eyebrow}</p>
 
           <h1 className="mt-5 text-4xl font-semibold leading-tight sm:text-6xl lg:text-7xl">
-            {headingPrefix && <span className="sr-only">{headingPrefix} </span>}
-            {title.endsWith(".") ? title.slice(0, -1) : title}
-            <span className="text-[#f58220]">.</span>
+            {title}
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-8 text-primary-foreground/75 sm:text-lg">

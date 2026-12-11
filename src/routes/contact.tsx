@@ -25,7 +25,7 @@ export const Route = createFileRoute("/contact")({
   head: () =>
     pageHead(
       "/contact",
-      "Contact Mercury Energy Solutions | Boiler & Thermal Engineering Support Pune, India",
+      "Contact | Mercury Energy Solutions",
       "Contact Mercury Energy Solutions in Pune for marine and land boiler troubleshooting, retrofits, solar, biomass fuel or industrial spare parts enquiries.",
       "/media/01.jpg",
       { business: true },
@@ -87,9 +87,7 @@ function Contact() {
             </p>
 
             <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-tight tracking-tight text-white sm:text-5xl lg:text-7xl">
-              <span className="sr-only">Contact Mercury Energy Solutions for boiler and thermal engineering support in Pune. </span>
-              Let’s build together
-              <span className="text-[#F58220]">.</span>
+              Contact
             </h1>
           </motion.div>
         </div>

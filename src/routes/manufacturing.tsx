@@ -9,9 +9,10 @@ export const Route = createFileRoute("/manufacturing")({
   head: () =>
     pageHead(
       "/manufacturing",
-      "Industrial Equipment Manufacturing | Mercury Energy Solutions",
+      "Manufacturing | Mercury Energy Solutions",
       "Follow the development of Mercury Energy Solutions’ manufacturing capabilities for industrial and thermal engineering projects.",
       "/media/manufactoring.jpg",
+      { robots: "noindex, follow" },
     ),
   component: ManufacturingPage,
 });
@@ -48,12 +49,7 @@ function ManufacturingPage() {
           </p>
 
           <h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            <span className="sr-only">Industrial equipment manufacturing. </span>
-            Building
-            <br />
-            <span className="text-white">
-              for a better future<span className="text-[#F58220]">.</span>
-            </span>
+            Manufacturing
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">

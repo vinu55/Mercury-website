@@ -26,7 +26,7 @@ export const Route = createFileRoute("/services/marine-boiler")({
   head: () =>
     pageHead(
       "/services/marine-boiler",
-      "Marine Boiler Troubleshooting, Repair & E&I Automation | Mercury Energy Solutions",
+      "Marine Boiler Solutions | Mercury Energy Solutions",
       "Onboard marine boiler troubleshooting, retubing, burner repairs, electrical and instrumentation services, and burner management system upgrades.",
       "/media/7.png",
       { services: ["Marine Boiler Troubleshooting and Repair", "Electrical & Instrumentation (E&I) Automation"] },
@@ -197,7 +197,7 @@ function MarineBoilerPage() {
     <>
       <PageHero
         eyebrow="Marine solutions"
-        title="Reliable marine boiler systems from design to optimization."
+        title="Marine Boiler Solutions"
         description="Marine boiler repair, burner services, onboard troubleshooting and automation support for safe, dependable vessel operations."
         image={marine}
         imageAlt="Technician beside marine boilers in a workshop"

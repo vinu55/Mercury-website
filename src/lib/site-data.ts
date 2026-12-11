@@ -13,11 +13,21 @@ const officeAddress = {
   addressCountry: "IN",
 } as const;
 
+const registeredAddress = {
+  "@type": "PostalAddress",
+  streetAddress: "1st Floor, Ghanshyam Complex",
+  addressLocality: "Kalaburagi",
+  addressRegion: "Karnataka",
+  postalCode: "585103",
+  addressCountry: "IN",
+} as const;
+
 const phoneDigits = "917483651445";
 
 export const COMPANY = {
   name: "Mercury Energy Solutions Private Limited",
   shortName: "Mercury Energy Solutions",
+  cin: "U33114KA2025PTC210850",
 
   email: "enquiries@mercuryenergysolutions.com",
   phone: "+91 74836 51445",
@@ -28,7 +38,8 @@ export const COMPANY = {
   office: `${officeAddress.streetAddress}, ${officeAddress.addressLocality}, ${officeAddress.addressRegion} - ${officeAddress.postalCode}, India.`,
   officeAddress,
 
-  registered: "1st Floor, Ghanshyam Complex, Gulbarga, Karnataka - 585103, India",
+  registeredAddress,
+  registered: `${registeredAddress.streetAddress}, ${registeredAddress.addressLocality}, ${registeredAddress.addressRegion} - ${registeredAddress.postalCode}, India`,
 
   director: "Bhimreddy Biradar",
 } as const;

@@ -21,7 +21,7 @@ import {
   Sparkles,
   Leaf, // <-- Add Leaf (or Sprout)
 } from "lucide-react";
-import { Bell, FileText, BriefcaseBusiness } from "lucide-react";
+import { BriefcaseBusiness } from "lucide-react";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import logo from "@/assets/logo.png";
@@ -221,7 +221,7 @@ export function Header() {
           transition={{ duration: 0.2 }}
           className="absolute left-0 top-full mt-4 w-60 overflow-hidden rounded-xl bg-[#06152a]/95 p-2 shadow-xl backdrop-blur-xl"
         >
-          {SERVICES.map((service) => {
+          {[{ title: "Services", href: "/services" }, ...SERVICES].map((service) => {
             const Icon = getServiceIcon(service.title);
 
             return (
@@ -241,20 +241,8 @@ export function Header() {
     </AnimatePresence>
   </div>
 
-  <Link to="/manufacturing" className={navClass}>
-  Manufacturing
-  </Link>
-
-  <Link to="/case-study" className={navClass}>
-    Case Study
-  </Link>
-
   <Link to="/careers" className={navClass}>
     Careers
-  </Link>
-
-  <Link to="/updates" className={navClass}>
-    Updates
   </Link>
 
   <Button
@@ -266,7 +254,7 @@ export function Header() {
       onClick={handleContactClick}
       className="flex items-center gap-2"
     >
-      <span>Contact us</span>
+      <span>Contact</span>
       <ArrowRight className="size-4" />
     </Link>
   </Button>
@@ -395,7 +383,7 @@ export function Header() {
                     className="overflow-hidden"
                   >
                     <div className="mb-4 ml-2 border-l border-[#f58220]/50 pl-4">
-                      {SERVICES.map((service) => {
+                      {[{ title: "Services", href: "/services" }, ...SERVICES].map((service) => {
                         const Icon = getServiceIcon(service.title);
 
                         return (
@@ -420,25 +408,17 @@ export function Header() {
               </AnimatePresence>
             </div>
 
-            {/* Manufacturing, Case Study, Career, Updates */}
-{[
-  { label: "Manufacturing", to: "/manufacturing", Icon: Factory },
-  { label: "Case Study", to: "/case-study", Icon: FileText },
-  { label: "Career", to: "/careers", Icon: BriefcaseBusiness },
-  { label: "Updates", to: "/updates", Icon: Bell },
-].map((item) => (
-  <SheetClose asChild key={item.to}>
-    <Link
-      to={item.to}
-      onClick={closeMobileMenu}
-      className="group flex min-h-[60px] items-center gap-4 border-b border-white/10 py-4 text-xl font-medium transition-colors hover:text-[#f58220]"
-    >
-      <item.Icon className="size-5 text-white/45 transition-colors group-hover:text-[#f58220]" />
-      <span>{item.label}</span>
-      <ArrowDownRight className="ml-auto size-5 text-white/30 transition-transform group-hover:translate-x-1 group-hover:text-[#f58220]" />
-    </Link>
-  </SheetClose>
-))}
+            <SheetClose asChild>
+              <Link
+                to="/careers"
+                onClick={closeMobileMenu}
+                className="group flex min-h-[60px] items-center gap-4 border-b border-white/10 py-4 text-xl font-medium transition-colors hover:text-[#f58220]"
+              >
+                <BriefcaseBusiness className="size-5 text-white/45 transition-colors group-hover:text-[#f58220]" />
+                <span>Careers</span>
+                <ArrowDownRight className="ml-auto size-5 text-white/30 transition-transform group-hover:translate-x-1 group-hover:text-[#f58220]" />
+              </Link>
+            </SheetClose>
           </nav>
 
           {/* Contact CTA */}
@@ -448,7 +428,7 @@ export function Header() {
               onClick={handleMobileContactClick}
               className="flex min-h-14 w-full items-center justify-center gap-3 rounded-full bg-[#f58220] px-6 text-base font-semibold text-white transition-colors hover:bg-[#ff963b]"
             >
-              Contact us
+              Contact
               <ArrowRight className="size-5" />
             </Link>
 
@@ -485,10 +465,8 @@ export function Footer() {
   const quickLinks = [
     { label: "Home", to: "/", Icon: House },
     { label: "About", to: "/about", Icon: Info },
-    { label: "Manufacturing", to: "/manufacturing", Icon: Factory },
-    { label: "Case Study", to: "/case-study", Icon: FileText },
     { label: "Careers", to: "/careers", Icon: BriefcaseBusiness },
-    { label: "Updates", to: "/updates", Icon: Bell },
+    { label: "Contact", to: "/contact", Icon: Mail },
   ];
 
   return (
@@ -515,7 +493,7 @@ export function Footer() {
             </p>
 
             <p className="mt-2 break-words text-sm leading-6 text-[#294f8f]/70">
-              CIN: U33114KA2025PTC210850
+              CIN: {COMPANY.cin}
             </p>
           </div>
 
@@ -546,7 +524,7 @@ export function Footer() {
             </h2>
 
             <nav aria-label="Solutions" className="mt-5 grid gap-4">
-              {[...SERVICES, { title: "All Services", href: "/services" }].map((service) => {
+              {[...SERVICES, { title: "Services", href: "/services" }].map((service) => {
                 const Icon = getServiceIcon(service.title);
 
                 return (

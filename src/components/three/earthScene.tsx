@@ -1,15 +1,15 @@
 import { Suspense, useMemo, useRef, useState, useEffect } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import {
-  OrbitControls,
-  useGLTF,
-} from "@react-three/drei";
-import { SkeletonUtils } from "three-stdlib";
+import { Canvas, useFrame, useLoader } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { clone } from "three/addons/utils/SkeletonUtils.js";
 import * as THREE from "three";
 
-
-
 const GLOBE_PATH = "/models/earth_globe-optimized.glb";
+const globeLoader = new GLTFLoader().setDRACOLoader(
+  new DRACOLoader().setDecoderPath("/draco/gltf/"),
+);
 const GLOBE_RADIUS = 0.675;
 
 const GLOBE_ROTATION_X = 180;
@@ -145,7 +145,7 @@ function GlobeModel({
   groupRef,
   focusRequest,
 }: GlobeModelProps) {
-  const { scene } = useGLTF(GLOBE_PATH);
+  const { scene } = useLoader(globeLoader, GLOBE_PATH);
   
   
 
@@ -173,20 +173,20 @@ function GlobeModel({
   const lastFocusRequest = useRef(focusRequest);
 
   const model = useMemo(() => {
-    const clone = SkeletonUtils.clone(scene);
+    const globe = clone(scene);
 
-    const bounds = new THREE.Box3().setFromObject(clone);
+    const bounds = new THREE.Box3().setFromObject(globe);
     const center = bounds.getCenter(new THREE.Vector3());
     const size = bounds.getSize(new THREE.Vector3());
     const maxDimension = Math.max(size.x, size.y, size.z);
 
     if (maxDimension > 0) {
       const scale = (GLOBE_RADIUS * 2) / maxDimension;
-      clone.scale.setScalar(scale);
-      clone.position.copy(center).multiplyScalar(-scale);
+      globe.scale.setScalar(scale);
+      globe.position.copy(center).multiplyScalar(-scale);
     }
 
-    return clone;
+    return globe;
   }, [scene]);
 
   useEffect(() => {
@@ -423,6 +423,7 @@ export default function EarthScene({
     */}
     <div className="relative mx-auto h-[420px] w-[420px] max-w-full overflow-hidden sm:h-[460px] sm:w-[460px] md:h-[560px] md:w-[560px] lg:h-[650px] lg:w-[650px] xl:h-[720px] xl:w-[720px]">
       <Canvas
+        fallback={<p className="text-center">Explore our regional and global operations below.</p>}
         camera={{ position: [0, 0, 2.7], fov: 42 }}
         dpr={[1, 1.5]}
         gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
@@ -458,5 +459,3 @@ export default function EarthScene({
   </section>
 );
 }
-
-useGLTF.preload(GLOBE_PATH);

@@ -26,7 +26,7 @@ export const Route = createFileRoute("/services/spare-parts")({
   head: () =>
     pageHead(
       "/services/spare-parts",
-      "Boiler Spare Parts Supplier | Mercury Energy Solutions",
+      "Spare Parts | Mercury Energy Solutions",
       "Source industrial and marine boiler spare parts, burners, pumps, valves, sensors and controls with Mercury Energy Solutions.",
       "/media/s2.jpg",
       { services: ["Boiler and Industrial Spare Parts Supply"] },
@@ -259,9 +259,8 @@ function Page() {
   return (
     <main>
       <PageHero
-        headingPrefix="Boiler spare parts supply."
         eyebrow="Industrial spare parts"
-        title="Critical components, clearly sourced."
+        title="Spare Parts"
         description="Explore spare parts and manufacturers across boiler, burner, pump, valve, instrumentation, electrical and engine systems."
         image={marine}
         imageAlt="Technicians inspecting mechanical parts on a workshop bench"

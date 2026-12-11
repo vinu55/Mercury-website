@@ -60,7 +60,7 @@ export const Route = createFileRoute("/services/land-boiler")({
   head: () =>
     pageHead(
       "/services/land-boiler",
-      "Land Steam Boilers, Retrofits & Maintenance | Mercury Energy Solutions",
+      "Land Boiler Solutions | Mercury Energy Solutions",
       "Engineering and lifecycle support for land steam boilers, including fuel conversion, firing system upgrades, retrofits and annual maintenance contracts.",
       "/media/01.jpg",
       { services: ["Land Steam Boiler Engineering and Maintenance"] },
@@ -72,9 +72,8 @@ function Page() {
   return (
     <main>
       <PageHero
-        headingPrefix="Land steam boiler engineering."
         eyebrow="Land boiler solutions"
-        title="Industrial boiler capability from design to optimization."
+        title="Land Boiler Solutions"
         description="Engineering, conversion and lifecycle services developed around plant performance and practical operating needs."
         image={land}
         imageAlt="Industrial boiler with a lit burner in a plant"

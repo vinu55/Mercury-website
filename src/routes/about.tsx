@@ -12,15 +12,29 @@ import {
   Target,
 } from "lucide-react";
 import { motion } from "motion/react";
-import EarthScene from "@/components/three/earthScene";
 import { COMPANY } from "@/lib/site-data";
-import { useState, useEffect, Suspense } from "react";
+import { Component, lazy, Suspense, useEffect, useState, type ReactNode } from "react";
+
+const EarthScene = lazy(() => import("@/components/three/earthScene"));
+const globeFallback = <p className="text-center">Explore our regional and global operations below.</p>;
+
+class GlobeErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  override state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  override render() {
+    return this.state.failed ? globeFallback : this.props.children;
+  }
+}
 
 export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
       "/about",
-      "About Mercury Energy Solutions | Industrial Boiler & Thermal Engineering Experts in Pune",
+      "About | Mercury Energy Solutions",
       "Meet Mercury Energy Solutions Private Limited, a Pune-based engineering company supporting marine and industrial boilers, thermal equipment and renewable energy projects.",
       "/media/01.jpg",
     ),
@@ -120,12 +134,7 @@ function About() {
           </p>
 
           <h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            <span className="sr-only">Mercury Energy Solutions, industrial boiler and thermal engineering company. </span>
-            Built on Trust,
-            <br />
-            <span className="text-white">
-              Driven by Engineering<span className="text-[#F58220]">.</span>
-            </span>
+            About
           </h1>
 
           <motion.a
@@ -366,15 +375,17 @@ function About() {
           {/* Centered interactive globe with mount guard and Suspense */}
           <div className="mt-4 min-h-[360px] sm:min-h-[440px] md:min-h-[520px] lg:min-h-[600px]">
             {mounted && (
-              <Suspense
-                fallback={
-                  <div className="flex h-full min-h-[360px] w-full items-center justify-center sm:min-h-[440px] md:min-h-[520px] lg:min-h-[600px]">
-                    <div className="size-9 animate-spin rounded-full border-2 border-slate-300 border-t-[#F58220]" />
-                  </div>
-                }
-              >
-                <EarthScene focusCountries={activeMarket} />
-              </Suspense>
+              <GlobeErrorBoundary>
+                <Suspense
+                  fallback={
+                    <div className="flex h-full min-h-[360px] w-full items-center justify-center sm:min-h-[440px] md:min-h-[520px] lg:min-h-[600px]">
+                      <div className="size-9 animate-spin rounded-full border-2 border-slate-300 border-t-[#F58220]" />
+                    </div>
+                  }
+                >
+                  <EarthScene focusCountries={activeMarket} />
+                </Suspense>
+              </GlobeErrorBoundary>
             )}
           </div>
 
@@ -557,7 +568,7 @@ function About() {
             to="/contact"
             className="group inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-3 rounded-full bg-[#061A34] px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#092B59] focus-visible:bg-[#092B59] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#061A34] sm:w-auto"
           >
-            Contact us
+            Contact
             <ArrowRight
               aria-hidden="true"
               className="size-4 shrink-0 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-1"

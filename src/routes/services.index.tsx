@@ -1,16 +1,45 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { pageHead } from "@/lib/seo";
+import { faqPageScript, pageHead } from "@/lib/seo";
 import { COMPANY, SERVICES } from "@/lib/site-data";
 
 const overviewHead = pageHead(
   "/services",
-  "Marine & Land Boiler Services, Bioenergy & Solar | Mercury Energy Solutions",
+  "Services | Mercury Energy Solutions",
   "Explore marine boiler troubleshooting, land steam boilers, E&I automation, biomass conversion, industrial solar systems and boiler spare parts.",
   "/media/01.jpg",
 );
+
+const SERVICE_FAQS = [
+  {
+    question: "Do you offer 24/7 emergency breakdown support and Annual Maintenance Contracts (AMCs)?",
+    answer:
+      "Yes. Mercury Energy Solutions provides 24/7 emergency breakdown support for urgent onboard marine vessels and industrial plant shutdowns, as well as customized Annual Maintenance Contracts (AMCs) covering preventive inspections, combustion tuning, chemical descaling, and E&I instrumentation checks.",
+  },
+  {
+    question: "What industries and equipment types does Mercury Energy Solutions support?",
+    answer:
+      "We provide end-to-end thermal, renewable, and automation engineering across marine vessels and land-based process industries—including marine auxiliary and exhaust gas boilers, industrial steam and thermic fluid boilers, biomass energy systems, commercial and industrial (C&I) solar plants, and OEM spare parts.",
+  },
+  {
+    question: "Which regions and ports do your field service teams cover?",
+    answer:
+      "Operating from our offices in Pune (Maharashtra) and Kalaburagi (Karnataka), our engineering teams mobilize across major Indian industrial corridors and ports—including Mumbai/JNPT, Kandla, Visakhapatnam, Chennai, and Cochin—as well as international maritime ports for onboard vessel support.",
+  },
+  {
+    question: "Which boiler and burner OEM brands do you service or supply parts for?",
+    answer:
+      "We support multi-brand marine and industrial equipment, including SAACKE, Kangrim, and Green's boilers and burners, alongside standard industrial boiler mountings, valves, flame scanners, ignition systems, refractory materials, and PLC/BMS control components.",
+  },
+  {
+    question:
+      "What details should we share to request an emergency mobilization, service quote, or spare parts availability?",
+    answer:
+      "Please share the equipment make and model, capacity or nameplate details, a brief description of the operating fault or required part numbers, and your plant location or vessel port schedule via our Contact page or WhatsApp so our engineering team can respond immediately.",
+  },
+] as const;
 
 const siteOrigin = new URL(overviewHead.links[0]!.href).origin;
 const serviceList = {
@@ -61,10 +90,12 @@ export const Route = createFileRoute("/services/")({
   head: () => ({
     ...overviewHead,
     scripts: [
+      ...overviewHead.scripts,
       {
         type: "application/ld+json",
         children: JSON.stringify(serviceList).replace(/</g, "\\u003c"),
       },
+      faqPageScript(SERVICE_FAQS),
     ],
   }),
   component: ServicesPage,
@@ -114,7 +145,7 @@ function ServicesPage() {
         >
           <p className="eyebrow text-[#F58220]">Services</p>
           <h1 className="mt-4 max-w-4xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-            Integrated boiler, thermal & clean energy engineering.<span className="text-[#F58220]">.</span>
+            Services
           </h1>
           <p className="mt-4 max-w-2xl text-sm leading-6 text-slate-100 sm:mt-6 sm:text-base sm:leading-8">
             Marine boiler troubleshooting, land steam boiler engineering, electrical and
@@ -208,6 +239,41 @@ function ServicesPage() {
         </motion.ul>
       </section>
 
+      <section
+        aria-labelledby="services-faq"
+        className="w-full border-y border-slate-200 bg-slate-50/70"
+      >
+        <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+          <h2
+            id="services-faq"
+            className="text-3xl font-semibold tracking-tight text-primary sm:text-4xl"
+          >
+            Frequently Asked Questions
+          </h2>
+          <div className="mt-6 grid w-full gap-3 sm:mt-8">
+            {SERVICE_FAQS.map(({ question, answer }) => (
+              <details
+                key={question}
+                className="group min-w-0 rounded-2xl border border-slate-200 bg-white open:border-[#F58220]/50"
+              >
+                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-4 font-semibold leading-snug text-[#061A34] hover:bg-orange-50 hover:text-[#A34300] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A34300] group-open:text-[#A34300] motion-safe:transition-colors sm:gap-5 sm:px-6 [&::-webkit-details-marker]:hidden">
+                  <span>{question}</span>
+                  <span
+                    aria-hidden="true"
+                    className="grid size-8 shrink-0 place-items-center rounded-full bg-orange-50 text-[#A34300] group-open:bg-orange-100 sm:size-9"
+                  >
+                    <ChevronDown className="size-4 group-open:rotate-180 motion-safe:transition-transform" />
+                  </span>
+                </summary>
+                <p className="mx-4 border-t border-orange-100 py-4 text-sm leading-7 text-slate-700 sm:mx-6 sm:text-base">
+                  {answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-gradient-to-br from-[#eef3f8] via-[#f8fafc] to-[#e9eff6] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
         <motion.div
           {...reveal}
@@ -223,7 +289,7 @@ function ServicesPage() {
             </p>
           </div>
           <Link to="/contact" className={`${contactButtonClass} shrink-0 bg-[#061A34] text-white`}>
-            Contact us
+            Contact
             <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
           </Link>
         </motion.div>

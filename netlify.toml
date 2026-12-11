@@ -80,6 +80,31 @@
   status = 301
   force = true
 
+# Nitro normalizes case and slash variants of known page routes.
+[[redirects]]
+  from = "/contact-us"
+  to = "https://www.mercuryenergysolutions.com/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact-us/"
+  to = "https://www.mercuryenergysolutions.com/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contactus.html"
+  to = "https://www.mercuryenergysolutions.com/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/marineservices.html"
+  to = "https://www.mercuryenergysolutions.com/services/marine-boiler"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "http://mercuryenergysolutions.com/*"
   to = "https://www.mercuryenergysolutions.com/:splat"

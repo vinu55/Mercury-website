@@ -9,10 +9,10 @@ export const Route = createFileRoute("/updates")({
   head: () =>
     pageHead(
       "/updates",
-      "Company & Energy Industry Updates | Mercury Energy Solutions",
+      "Updates | Mercury Energy Solutions",
       "Find company announcements, engineering industry news and event updates from Mercury Energy Solutions.",
       "/media/updates.jpg",
-      { robots: "noindex, nofollow" },
+      { robots: "noindex, follow" },
     ),
   component: UpdatesPage,
 });
@@ -45,12 +45,7 @@ function UpdatesPage() {
           </p>
 
           <h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            <span className="sr-only">Company updates. </span>
-            What’s happening
-            <br />
-            <span className="text-white">
-              at Mercury<span className="text-[#F58220]">.</span>
-            </span>
+            Updates
           </h1>
 
           <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
