@@ -29,6 +29,8 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { COMPANY, SERVICES } from "@/lib/site-data";
 
+const solutionLinks = [...SERVICES, { title: "All Services", href: "/services" }] as const;
+
 const navClass =
   "relative text-sm font-medium text-[#06152a] transition-colors duration-300 hover:text-[#f58220] after:absolute after:-bottom-2 after:left-0 after:h-[2px] after:w-0 after:bg-[#f58220] after:transition-all after:duration-300 hover:after:w-full";
 
@@ -221,7 +223,7 @@ export function Header() {
           transition={{ duration: 0.2 }}
           className="absolute left-0 top-full mt-4 w-60 overflow-hidden rounded-xl bg-[#06152a]/95 p-2 shadow-xl backdrop-blur-xl"
         >
-          {[{ title: "Services", href: "/services" }, ...SERVICES].map((service) => {
+          {solutionLinks.map((service) => {
             const Icon = getServiceIcon(service.title);
 
             return (
@@ -383,7 +385,7 @@ export function Header() {
                     className="overflow-hidden"
                   >
                     <div className="mb-4 ml-2 border-l border-[#f58220]/50 pl-4">
-                      {[{ title: "Services", href: "/services" }, ...SERVICES].map((service) => {
+                      {solutionLinks.map((service) => {
                         const Icon = getServiceIcon(service.title);
 
                         return (
@@ -524,7 +526,7 @@ export function Footer() {
             </h2>
 
             <nav aria-label="Solutions" className="mt-5 grid gap-4">
-              {[...SERVICES, { title: "Services", href: "/services" }].map((service) => {
+              {solutionLinks.map((service) => {
                 const Icon = getServiceIcon(service.title);
 
                 return (
