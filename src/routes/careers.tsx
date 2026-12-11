@@ -77,12 +77,6 @@ function CareersPage() {
             Careers
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
-            Our teams deliver boiler, automation, and clean energy projects across India, with an
-            engineering office in Pune, Maharashtra, and a registered office in Kalaburagi,
-            Karnataka.
-          </p>
-
           <motion.a
             href="#engineering-teams"
             whileHover={{ x: 5 }}

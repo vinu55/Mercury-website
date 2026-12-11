@@ -196,7 +196,6 @@ function MarineBoilerPage() {
   return (
     <>
       <PageHero
-        eyebrow="Marine solutions"
         title="Marine Boiler Solutions"
         description="Marine boiler repair, burner services, onboard troubleshooting and automation support for safe, dependable vessel operations."
         image={marine}

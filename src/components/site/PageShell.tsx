@@ -10,7 +10,7 @@ export function PageHero({
   image,
   imageAlt,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   description: string;
 } & ({ image: string; imageAlt: string } | { image?: never; imageAlt?: never })) {
@@ -36,7 +36,7 @@ export function PageHero({
           animate={{ opacity: 1, y: 0 }}
           className="max-w-4xl"
         >
-          <p className="eyebrow text-accent">{eyebrow}</p>
+          {eyebrow && <p className="eyebrow text-accent">{eyebrow}</p>}
 
           <h1 className="mt-5 text-4xl font-semibold leading-tight sm:text-6xl lg:text-7xl">
             {title}

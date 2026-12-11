@@ -143,7 +143,6 @@ function ServicesPage() {
           transition={{ duration: reduceMotion ? 0 : 0.8, ease: "easeOut" }}
           className="mx-auto w-full max-w-[1440px] px-4 py-10 sm:px-8 sm:py-20 lg:px-10 lg:py-24 motion-reduce:opacity-100! motion-reduce:transform-none!"
         >
-          <p className="eyebrow text-[#F58220]">Services</p>
           <h1 className="mt-4 max-w-4xl text-3xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
             Services
           </h1>

@@ -134,7 +134,11 @@ function About() {
           </p>
 
           <h1 className="max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-6xl lg:text-7xl">
-            About
+            Built on Trust,
+            <br />
+            <span className="text-white">
+              Driven by Engineering<span className="text-[#F58220]">.</span>
+            </span>
           </h1>
 
           <motion.a

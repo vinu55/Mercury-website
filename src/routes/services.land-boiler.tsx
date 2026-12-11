@@ -72,7 +72,6 @@ function Page() {
   return (
     <main>
       <PageHero
-        eyebrow="Land boiler solutions"
         title="Land Boiler Solutions"
         description="Engineering, conversion and lifecycle services developed around plant performance and practical operating needs."
         image={land}

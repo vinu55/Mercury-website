@@ -259,7 +259,6 @@ function Page() {
   return (
     <main>
       <PageHero
-        eyebrow="Industrial spare parts"
         title="Spare Parts"
         description="Explore spare parts and manufacturers across boiler, burner, pump, valve, instrumentation, electrical and engine systems."
         image={marine}

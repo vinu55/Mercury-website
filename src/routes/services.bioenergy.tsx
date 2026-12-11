@@ -126,7 +126,6 @@ function Page() {
   return (
     <main>
       <PageHero
-        eyebrow="Bioenergy solution"
         title="Bioenergy Solutions"
         description="Industrial biomass energy solutions, engineering feasibility assessments, fuel cost analysis, conversion and co-firing support, and reliable biomass supply to help reduce fossil fuel use and carbon emissions."
         image={renewables}
