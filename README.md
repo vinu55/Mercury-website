@@ -37,6 +37,19 @@ redirects and keep the current TLS, static file, and Nitro proxy configuration.
 Run `nginx -t` before reloading Nginx. Both domains need valid TLS coverage for
 HTTPS requests to the apex domain to reach the redirect.
 
+Apply host and HTTPS redirects at the public edge. If a load balancer or CDN
+terminates TLS before Nginx, configure the HTTPS upgrade there and omit the
+`$scheme = http` redirect from the upstream Nginx server block. The upstream
+connection can be HTTP for an already-secure browser request. When Nginx
+terminates TLS, have it overwrite incoming forwarded headers before proxying
+to Nitro:
+
+```nginx
+proxy_set_header Host $host;
+proxy_set_header X-Forwarded-Host $host;
+proxy_set_header X-Forwarded-Proto $scheme;
+```
+
 Netlify deployments use the equivalent rules in `netlify.toml`.
 
 Update the corresponding `lastmod` in `public/sitemap.xml` when a page changes

@@ -33,9 +33,17 @@ export function canonicalPageRedirect(request: Request): Response | undefined {
 
   if (!PAGE_NAMES.has(canonicalPath)) return;
 
+  // TLS can terminate at Nginx while the upstream connection to Nitro uses HTTP.
+  const effectiveProtocol =
+    request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim().toLowerCase() ||
+    url.protocol.replace(":", "");
+  const effectiveHost =
+    request.headers.get("x-forwarded-host")?.split(",")[0]?.trim().toLowerCase()
+      .replace(/:\d+$/, "") || url.hostname.toLowerCase();
+
   const isPublicAlias =
-    url.hostname === "mercuryenergysolutions.com" ||
-    (url.hostname === "www.mercuryenergysolutions.com" && url.protocol === "http:");
+    effectiveHost === "mercuryenergysolutions.com" ||
+    (effectiveHost === "www.mercuryenergysolutions.com" && effectiveProtocol === "http");
   if (url.pathname === canonicalPath && !isPublicAlias) return;
 
   return Response.redirect(new URL(canonicalPath + url.search, SITE_URL), 301);
